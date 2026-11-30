@@ -14,16 +14,28 @@
 
 ---
 
-## 2. 환경 변수(`.env`) 설정
+## 2. 설치 및 환경 설정 (Setup & Installation)
 
-먼저 예제 파일을 복사해 `.env`를 생성합니다.
+새 컴퓨터나 신규 환경에서 `git clone` 후 바로 실행할 수 있도록 아래 단계에 따라 설정합니다.
+
+### 2.1 패키지 설치
+
+프로젝트에 필요한 Python 패키지를 설치합니다:
 
 ```powershell
 cd c:\jun\REA\naver-blog-auto
+pip install -r requirements.txt
+```
+
+### 2.2 환경 변수(`.env`) 설정
+
+예제 파일을 복사해 `.env`를 생성하고 네이버 메일 및 Cloudinary API 키를 설정합니다:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-`.env` 파일에 아래 항목을 입력합니다.
+`.env` 파일에 아래 항목을 입력합니다:
 
 ```dotenv
 # 네이버 메일 IMAP 설정
@@ -49,8 +61,23 @@ BLOGGER_BLOG_ID=7203817485309739956
 
 - **네이버 앱 비밀번호**: 네이버 계정 2단계 인증 활성화 후 발급한 **애플리케이션 비밀번호**를 `NAVER_APP_PASSWORD`에 입력하고, 네이버 메일 환경설정에서 IMAP 사용을 허용해야 합니다.
 - **Cloudinary 키**: Cloudinary 대시보드(API Keys)에서 Cloud Name, API Key, API Secret을 확인해 `CLOUDINARY_*`에 입력합니다.
-- **Blogger OAuth 토큰**: 기존 `blogger-publisher` 스킬의 `token.pickle`을 그대로 재사용합니다.
 - **보안 주의**: **실제 비밀번호, `.env`, `CLOUDINARY_API_SECRET`, OAuth 토큰 파일은 절대 Git에 커밋하거나 외부에 공유하지 마십시오.**
+
+### 2.3 Google Blogger 인증 파일(`token.pickle`) 복사
+
+Blogger 비공개 초안 저장을 위해 기존 개발 환경의 Google OAuth 인증 토큰 파일(`token.pickle`)을 아래 설정 경로로 복사합니다:
+
+- **복사 대상 경로**: `C:\Users\<사용자명>\.gemini\config\skills\blogger-publisher\config\token.pickle`
+  (Blogger OAuth 클라이언트 파일인 `client_secrets.json`도 동일한 폴더에 위치해야 합니다.)
+- 기존 환경의 `token.pickle`을 위 경로에 배치하면 추가 웹 브라우저 인증 과정 없이 Google Blogger API를 즉시 사용할 수 있습니다.
+
+### 2.4 설치 및 동작 검증
+
+설치가 정상적으로 완료되었는지 도움말 명령어를 실행하여 확인합니다:
+
+```powershell
+python cli.py --help
+```
 
 ---
 
