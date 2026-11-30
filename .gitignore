@@ -1,0 +1,22 @@
+# 환경변수 및 개인 비밀번호 (절대 커밋 금지)
+.env
+*.env
+
+# Google OAuth 인증 토큰
+*.pickle
+token.pickle
+
+# 파이썬 캐시
+__pycache__/
+*.pyc
+*.pyo
+
+# 생성된 로컬 초안 및 썸네일 산출물
+output/
+state/history.json
+
+# 에디터 및 OS 임시 파일
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
